@@ -1,3 +1,5 @@
+
+import 'dart:math';
 // Classe du Mot Secret a deviner 
 
 class MotSecret {
@@ -31,4 +33,27 @@ class MotSecret {
     .map((c) => _lettresTrouvees.contains(c) ? c : '_')
     .join(' ');
 
+}
+
+
+class Dictionnaire {
+  final List<String> _mots;
+  final Random _random = Random();
+
+  // Liste optionnelle : si on n'en donne pas, on utilise celle par défaut
+  Dictionnaire([List<String>? mots])
+      : _mots = mots ??
+            [
+              'programmation',
+              'ordinateur',
+              'algorithme',
+              'clavier',
+              'variable',
+              'fonction',
+              'application',
+              'internet',
+            ];
+
+  // Tire un indice au hasard et retourne le mot correspondant
+  String motAleatoire() => _mots[_random.nextInt(_mots.length)];
 }
